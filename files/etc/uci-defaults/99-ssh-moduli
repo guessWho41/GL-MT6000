@@ -1,0 +1,4 @@
+[ -f /etc/ssh/moduli ] || exit 0
+awk '$5 >= 3071' /etc/ssh/moduli > /tmp/moduli.safe && [ -s /tmp/moduli.safe ] \
+  && mv /tmp/moduli.safe /etc/ssh/moduli
+exit 0
