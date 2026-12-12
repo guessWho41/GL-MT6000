@@ -1,22 +1,18 @@
 --- a/target/linux/mediatek/filogic/base-files/etc/init.d/advanced_setup
 +++ b/target/linux/mediatek/filogic/base-files/etc/init.d/advanced_setup
-@@ -6,9 +6,9 @@
+@@ -6,10 +6,17 @@
  DEFAULT_STARTUP_DELAY=30
  
  extra_command "runtime_atf" "Show runtime ATF/WATF state"
+-extra_command "runtime_aql" "Show the Wi-Fi AQL limits of every radio"
 -extra_command "run_deferred" "Run the deferred boot-time setup"
 -extra_command "rps_apply" "Set RPS again for every network device"
 -extra_command "rps_dev" "Set RPS for a network device created after the setup"
++extra_command "runtime_aql" "Show runtime Wi-Fi AQL limits"
 +extra_command "run_deferred" "Run the delayed boot-time setup"
 +extra_command "rps_apply" "Reapply RPS to all steered devices"
 +extra_command "rps_dev" "Apply RPS to one device added after the deferred setup"
- 
- # A VPN tunnel, whatever its name: WireGuard hands what it decrypts to the
- # stack from one NAPI per peer, OpenVPN DCO (ovpn) from its GRO cells, and a
-@@ -21,6 +21,12 @@
- 		[ -e "/sys/class/net/$1/tun_flags" ]
- }
- 
++
 +log_msg() {
 +	logger -t advanced_setup "$1"
 +	if [ -t 1 ]; then
@@ -24,9 +20,18 @@
 +	fi
 +}
  
+ # A VPN tunnel, whatever its name: WireGuard hands what it decrypts to the
+ # stack from one NAPI per peer, OpenVPN DCO (ovpn) from its GRO cells, and a
+@@ -50,7 +57,7 @@
+ 		ethtool -X $dev weight 0 1 1 1
+ 	else
+ 		ethtool -X $dev equal 4
+-	fi && logger -t advanced_setup "RSS table: ring 0 $([ "$want" = 1 ] && echo in || echo out)"
++	fi && logger -t advanced_setup "[RSS] Ring 0 is now $([ "$want" = 1 ] && echo in || echo out) of the RSS table"
+ }
+ 
  smp_mt76() {
- OPTIMIZED_FOR="$1"
-@@ -48,7 +54,7 @@
+@@ -79,7 +86,7 @@
  	local radio_devices
  
  	# try to get all wifi and eth net interface.
@@ -35,7 +40,7 @@
  	NET_IF_LIST=`ls /sys/class/net`
  	for vif in $NET_IF_LIST;
  	do
-@@ -61,12 +67,12 @@
+@@ -92,12 +99,12 @@
  			VPN_IF_LIST="$VPN_IF_LIST $vif"
  		fi
  	done;
@@ -50,7 +55,7 @@
  	radio_devices=""
  	for phy_path in /sys/class/ieee80211/*; do
  		[ -e "$phy_path" ] || continue
-@@ -84,7 +90,7 @@
+@@ -115,7 +122,7 @@
  		radio_devices="$radio_devices $radio_device"
  
  		NUM_WIFI_CARD=`expr $NUM_WIFI_CARD + 1`
@@ -59,7 +64,7 @@
  		case "$radio_device" in
  			*/pci0000:*) WIFI_RADIO2=1 ;;
  			*/pci0001:*) WIFI_RADIO3=1 ;;
-@@ -97,17 +103,17 @@
+@@ -128,17 +135,17 @@
  	do
  		if [[ -f "/sys/module/$v/parameters/wed_enable" ]]; then
  			WED_ENABLE_LIST=`cat /sys/module/$v/parameters/wed_enable`
@@ -83,7 +88,7 @@
  }
  
  # $1: CPU#
-@@ -124,7 +130,7 @@
+@@ -155,7 +162,7 @@
  {
  	eval oval=\$CPU${1}_RPS
  	eval CPU${1}_RPS=\"\$CPU${1}_RPS $2\"
@@ -92,7 +97,7 @@
  }
  
  MT7988()
-@@ -145,7 +151,7 @@
+@@ -176,7 +183,7 @@
  	wifi2_irq_pcie1=
  
  	if [[ "$WED_ENABLE" -eq "1" ]]; then
@@ -101,7 +106,7 @@
  		#TCP Binding
  		iptables -D FORWARD -p tcp -m conntrack --ctstate RELATED,ESTABLISHED -j FLOWOFFLOAD --hw
  		iptables -I FORWARD -p tcp -m conntrack --ctstate RELATED,ESTABLISHED -j FLOWOFFLOAD --hw
-@@ -163,7 +169,7 @@
+@@ -194,7 +201,7 @@
  		ip6tables -I FORWARD -m pkttype --pkt-type multicast -j ACCEPT
  
  	else
@@ -110,7 +115,7 @@
  	fi
  
  	for vif in $NET_IF_LIST;
-@@ -172,7 +178,7 @@
+@@ -203,7 +210,7 @@
  			WIFI_IF_LIST="$WIFI_IF_LIST $vif"
  		fi
  	done;
@@ -119,7 +124,7 @@
  	# Please update the CPU binding in each cases.
  	# CPU#_AFFINITY="add binding irq number here"
  	# CPU#_RPS="add binding interface name here"
-@@ -198,10 +204,10 @@
+@@ -229,10 +236,10 @@
  		CPU2_RPS=""
  		CPU3_RPS=""
  	fi
@@ -134,7 +139,7 @@
  }
  
  MT7986()
-@@ -221,7 +227,7 @@
+@@ -252,7 +259,7 @@
  	wifi3_irq=
  
  	if [[ "$WED_ENABLE" -eq "1" ]]; then
@@ -143,7 +148,7 @@
  		#TCP Binding
  		iptables -D FORWARD -p tcp -m conntrack --ctstate RELATED,ESTABLISHED -j FLOWOFFLOAD --hw
  		iptables -I FORWARD -p tcp -m conntrack --ctstate RELATED,ESTABLISHED -j FLOWOFFLOAD --hw
-@@ -251,7 +257,7 @@
+@@ -282,7 +289,7 @@
  		#	wifi3_irq=239
  		#fi
  	else
@@ -152,7 +157,7 @@
  		#AX6000 AX7800 - SOC
  		if [[ "$WIFI_RADIO1" -eq "1" ]]; then
  			wifi1_irq=245
-@@ -272,7 +278,7 @@
+@@ -303,7 +310,7 @@
  			WIFI_IF_LIST="$WIFI_IF_LIST $vif"
  		fi
  	done;
@@ -161,7 +166,7 @@
  	# Please update the CPU binding in each cases.
  	# CPU#_AFFINITY="add binding irq number here"
  	# CPU#_RPS="add binding interface name here"
-@@ -298,10 +304,10 @@
+@@ -329,10 +336,10 @@
  		CPU2_RPS="$WIFI_IF_LIST"
  		CPU3_RPS="$WIFI_IF_LIST"
  	fi
@@ -176,7 +181,7 @@
  }
  
  gl_mt6000()
-@@ -319,7 +325,7 @@
+@@ -350,7 +357,7 @@
  	wifi1_irq=
  	wifi2_irq=
  	wifi3_irq=
@@ -185,7 +190,7 @@
  	if [[ "$WIFI_RADIO1" -eq "1" ]]; then
  		if [[ "$WED_ENABLE" -eq "1" ]]; then
  			wifi1_irq=237
-@@ -334,7 +340,7 @@
+@@ -365,7 +372,7 @@
  			WIFI_IF_LIST="$WIFI_IF_LIST $vif"
  		fi
  	done;
@@ -194,22 +199,47 @@
  	WAN_IF_LIST=""
  
  	for iface in $(uci show network | grep "=interface" | cut -d '.' -f 2 | cut -d '=' -f1 | sort -u); do
-@@ -390,10 +396,10 @@
+@@ -406,7 +413,7 @@
+ 	done
+ 
+ 	WAN_IF_LIST=$(echo "$WAN_IF_LIST" | tr ' ' '\n' | sort -u | tr '\n' ' ')
+-	
++
+ 	BRIDGE_MEMBERS=""
+ 
+ 	if [ -d /sys/class/net/br-lan/brif ]; then
+@@ -427,22 +434,22 @@
+ 	fi
  
  	BRIDGE_MEMBERS=$(echo $BRIDGE_MEMBERS | tr ' ' '\n' | sort -u | tr '\n' ' ')
- 	
+-	
 -	logger -s "smp_affinity: WAN_IF_LIST = $WAN_IF_LIST"
 -	logger -s "smp_affinity: VPN_IF_LIST = $VPN_IF_LIST"
 -	logger -s "smp_affinity: BRIDGE_LIST = $BRIDGE_MEMBERS"
 -	logger -s "smp_affinity: WIFI_IF_LIST = $WIFI_IF_LIST"
+-	
++
 +	log_msg "[smp_affinity] List of WAN interfaces: $WAN_IF_LIST"
 +	log_msg "[smp_affinity] List of VPN interfaces: $VPN_IF_LIST"
 +	log_msg "[smp_affinity] List of bridge interfaces: $BRIDGE_MEMBERS"
 +	log_msg "[smp_affinity] List of WLAN interfaces: $WIFI_IF_LIST"
- 	
++
  	# Please update the CPU binding in each cases.
  	# CPU#_AFFINITY="add binding irq number here"
-@@ -438,7 +444,7 @@
+ 	# CPU#_RPS="add binding interface name here"
+-	
++
+ 	# Keep the integrated Wi-Fi IRQ on CPU3 and spread Ethernet RSS IRQs.
+ 	CPU0_AFFINITY="$eth_irq_rx0"
+ 	CPU1_AFFINITY="$eth_irq_rx1 $eth_irq_tx"
+ 	CPU2_AFFINITY="$eth_irq_rx2 $wifi2_irq $wifi3_irq"
+ 	CPU3_AFFINITY="$eth_irq_rx3 $wifi1_irq"
+-	
++
+ 	rps_type=$(uci get advanced.@advanced_packet_steering[0].advanced_packet_steering_enable 2>/dev/null)
+ 	rps_type="${rps_type:-0}"
+ 
+@@ -476,7 +483,7 @@
  
  	#AX3000
  	if [[ "$WED_ENABLE" -eq "1" ]]; then
@@ -218,7 +248,7 @@
  		#TCP Binding
  		iptables -D FORWARD -p tcp -m conntrack --ctstate	\
  				RELATED,ESTABLISHED -j FLOWOFFLOAD --hw
-@@ -485,8 +491,8 @@
+@@ -523,8 +530,8 @@
  		CPU0_RPS="$RPS_IF_LIST"
  		CPU1_RPS="$RPS_IF_LIST"
  	fi
@@ -229,7 +259,7 @@
  }
  
  gl_mt3000()
-@@ -503,7 +509,7 @@
+@@ -541,7 +548,7 @@
  
  	#AX3000
  	if [[ "$WED_ENABLE" -eq "1" ]]; then
@@ -238,7 +268,7 @@
  		if [[ "$WIFI_RADIO1" -eq "1" ]]; then
  			wifi1_irq=237
  		fi
-@@ -530,8 +536,8 @@
+@@ -568,8 +575,8 @@
  		CPU0_RPS="$RPS_IF_LIST"
  		CPU1_RPS="$RPS_IF_LIST"
  	fi
@@ -249,7 +279,7 @@
  }
  
  MT7622()
-@@ -576,36 +582,36 @@
+@@ -614,36 +621,36 @@
  		CPU1_RPS="$RPS_IF_LIST"
  	fi
  
@@ -298,7 +328,7 @@
  		MT7988 $num_of_wifi
  	fi
  }
-@@ -626,25 +632,26 @@
+@@ -664,25 +671,26 @@
  
  set_rps_cpu_bitmap()
  {
@@ -329,7 +359,7 @@
  		done
  		num=`expr $num + 1`
  	done
-@@ -653,7 +660,7 @@
+@@ -691,7 +699,7 @@
  # $1: The default rps value. If rps of the interface is not setup, set $1 to it
  set_rps_cpus()
  {
@@ -338,7 +368,7 @@
  	for i in $RPS_IF_LIST; do
  		var=${VAR_PREFIX}_${i//'-'/_}
  		var=${var//'.'/_}
-@@ -668,7 +675,7 @@
+@@ -706,7 +714,7 @@
  			if [ -n "$cpu_map" ]; then
  				for rxq in /sys/class/net/$i/queues/rx-*; do
  					[ -d "$rxq" ] || continue
@@ -347,7 +377,7 @@
  					echo $cpu_map > "$rxq/rps_cpus"
  				done
  			fi
-@@ -678,7 +685,7 @@
+@@ -716,7 +724,7 @@
  
  set_smp_affinity()
  {
@@ -356,7 +386,7 @@
  	num=0
  	while [ "$num" -lt "$NUM_OF_CPU" ];do
  		eval smp_list=\$CPU${num}_AFFINITY
-@@ -686,13 +693,13 @@
+@@ -724,13 +732,13 @@
  			cpu_bit=$((2 ** $num))
  			virq=$(get_virtual_irq $i)
  			if [ -z "$virq" ]; then
@@ -373,7 +403,7 @@
  			fi
  		done
  		num=`expr $num + 1`
-@@ -700,8 +707,8 @@
+@@ -738,8 +746,8 @@
  }
  
  
@@ -384,7 +414,7 @@
  VAR_PREFIX="autogen"
  get_if_info
  setup_model
-@@ -724,11 +731,11 @@
+@@ -762,11 +770,11 @@
  		set_rps_cpu_bitmap
  		set_rps_cpus $DEFAULT_RPS
  	else
@@ -398,7 +428,7 @@
  fi
  
  
-@@ -740,6 +747,7 @@
+@@ -778,6 +786,7 @@
  # are.
  rps_quiet()
  {
@@ -406,7 +436,7 @@
  	logger() { [ "$1" = "-s" ] || command logger "$@"; }
  	iptables() { :; }
  	ip6tables() { :; }
-@@ -765,14 +773,15 @@
+@@ -804,14 +813,15 @@
  	[ -f "$STARTUP_MARKER" ] || return 0
  	rps_quiet
  	smp_mt76 "" 1 "$1" || return 0
@@ -424,7 +454,7 @@
  			#TCP Binding
  			iptables -I FORWARD -p tcp -m conntrack --ctstate RELATED,ESTABLISHED -j FLOWOFFLOAD --hw
  			ip6tables -I FORWARD -p tcp -m conntrack --ctstate RELATED,ESTABLISHED -j FLOWOFFLOAD --hw
-@@ -783,7 +792,7 @@
+@@ -822,7 +832,7 @@
  			iptables -I FORWARD -m pkttype --pkt-type multicast -j ACCEPT
  			ip6tables -I FORWARD -m pkttype --pkt-type multicast -j ACCEPT
  	elif [ "$mtk_offloading_enable" == 0 ]; then
@@ -433,7 +463,7 @@
  			#TCP Binding
  			iptables -D FORWARD -p tcp -m conntrack --ctstate RELATED,ESTABLISHED -j FLOWOFFLOAD --hw
  			ip6tables -D FORWARD -p tcp -m conntrack --ctstate RELATED,ESTABLISHED -j FLOWOFFLOAD --hw
-@@ -878,7 +887,7 @@
+@@ -917,7 +927,7 @@
  
  		if [ "$old_content" != "$new_line" ]; then
  			printf '%s\n' "$new_line" > "$MODULE_FILE"
@@ -442,7 +472,7 @@
  			echo "0"
  			return 0
  		fi
-@@ -888,7 +897,7 @@
+@@ -927,7 +937,7 @@
  		runtime_wed=$(cat /sys/module/mt7915e/parameters/wed_enable 2>/dev/null)
  		if { [ "$wed" = "1" ] && [ "$runtime_wed" != "Y" ]; } || \
  		   { [ "$wed" = "0" ] && [ "$runtime_wed" != "N" ]; }; then
@@ -451,7 +481,7 @@
  			echo "0"
  			return 0
  		fi
-@@ -932,7 +941,7 @@
+@@ -971,7 +981,7 @@
  
  		if [ "$old_content" != "$new_line" ]; then
  			printf '%s\n' "$new_line" > "$MODULE_FILE"
@@ -460,7 +490,7 @@
  		fi
  	fi
  
-@@ -986,7 +995,7 @@
+@@ -1025,7 +1035,7 @@
  
  		if [ "$old_content" != "$new_line" ]; then
  			printf '%s\n' "$new_line" > "$MODULE_FILE"
@@ -469,7 +499,7 @@
  		fi
  	fi
  }
-@@ -1026,7 +1035,7 @@
+@@ -1065,7 +1075,7 @@
  	for FILE in /sys/kernel/debug/ieee80211/*/mt76/vow_atf; do
  		[ -e "$FILE" ] || continue
  		found=1
@@ -478,7 +508,25 @@
  		printf '%s\n' "$atf" > "$FILE"
  	done
  
-@@ -1085,11 +1094,11 @@
+@@ -1146,7 +1156,7 @@
+ 			echo "$ac $low $high" > "$dir/aql_txq_limit"
+ 		done
+ 		echo "$thr" > "$dir/aql_threshold"
+-		logger -t advanced_setup "Wi-Fi AQL ${dir##*/}: $low/$high us, threshold $thr us"
++		log_msg "[AQL] ${dir##*/} limits are now $low/$high us, threshold $thr us"
+ 	done
+ }
+ 
+@@ -1163,7 +1173,7 @@
+ 			"$(cat "$dir/aql_threshold" 2>/dev/null)"
+ 	done
+ 
+-	[ "$found" -eq 1 ] || echo "No radio with AQL limits in debugfs"
++	[ "$found" -eq 1 ] || printf 'No radio exposes AQL limits in debugfs\n'
+ }
+ 
+ advanced_runtime_setup()
+@@ -1191,11 +1201,11 @@
  		if [ $mtkutil_enable == 1 ]; then
  			if [ $hqos_enable == 1 ]; then
  				/sbin/mtkhnat
@@ -492,7 +540,7 @@
  }
  
  cake_mq_setup()
-@@ -1107,48 +1116,50 @@
+@@ -1213,15 +1223,16 @@
  
  	case "$value" in
  		''|*[!0-9]*)
@@ -505,6 +553,33 @@
  	echo "$value" > "$CAKE_SYNC_TIME_PATH"
 -	logger -t advanced_setup "cake_mq sync_time set to $(cat "$CAKE_SYNC_TIME_PATH" 2>/dev/null)"
 +	log_msg "[CAKE_MQ] sync_time set to $(cat "$CAKE_SYNC_TIME_PATH" 2>/dev/null)"
+ }
+ 
++
+ # The RSS table, from rss_ring0: 1 (default), or 0: ring 0 out of it.
+ eth_rx_setup()
+ {
+@@ -1238,7 +1249,7 @@
+ 	[ "$(cat "$param")" = "$state" ] && return 0
+ 
+ 	echo "$state" > "$param"
+-	logger -t advanced_setup "$what: $([ "$state" = Y ] && echo on || echo off)"
++	log_msg "$what is now $([ "$state" = Y ] && echo on || echo off)"
+ }
+ 
+ # SQM with software flow offloading (kernel hacks 999-714 to 999-717), on
+@@ -1265,46 +1276,48 @@
+ 		state=Y
+ 
+ 	set_bool_param /sys/module/nf_flow_table/parameters/sqm_compat "$state" \
+-		"SQM with software flow offloading"
++		"[SFO] Flowtable shaping compatibility"
+ 	set_bool_param /sys/module/ifb/parameters/nf_ingress "$state" \
+-		"Software flow offloading of the shaped downloads"
++		"[SFO] IFB ingress offload"
+ 	set_bool_param /sys/module/ifb/parameters/direct_xmit "$state" \
+-		"IFB hand-back from the qdisc's dequeue"
++		"[SFO] IFB direct hand-back"
  }
  
  usb_setup()
@@ -557,7 +632,7 @@
  }
  
  service_triggers() {
-@@ -1169,7 +1180,7 @@
+@@ -1327,7 +1340,7 @@
  	sync_mt7915e_module_options >/dev/null
  	advanced_runtime_setup "$1"
  	echo 1 > "$STARTUP_MARKER"
@@ -566,7 +641,7 @@
  }
  
  # These settings do not depend on the network interfaces, so they do not have
-@@ -1188,7 +1199,7 @@
+@@ -1349,7 +1362,7 @@
  	esac
  
  	[ "$delay" -eq 0 ] || sleep "$delay"
@@ -575,18 +650,22 @@
  	run_advanced_setup "$2"
  }
  
-@@ -1202,7 +1213,9 @@
- 		advanced_early_setup 2>/dev/null
+@@ -1359,11 +1372,11 @@
+ 
+ 	[ -f "$STARTUP_MARKER" ] || delay=$(get_startup_delay)
+ 	if [ "$delay" -ne 0 ]; then
+-		# "logger -s" also writes to stderr, which procd logs again at boot.
+-		advanced_early_setup 2>/dev/null
++		log_msg "Applying the settings that do not need the network interfaces"
++		advanced_early_setup
  		early="early_done"
++		log_msg "Setup is scheduled to run in $delay seconds (non-blocking)"
  	fi
 -	logger -t advanced_setup "smp_affinity: setup scheduled after $delay sec (non-blocking)"
-+	if [ "$delay" -ne 0 ]; then
-+		log_msg "Setup is scheduled to run in $delay seconds (non-blocking)"
-+	fi
  
  	procd_open_instance deferred_setup
  	procd_set_param command "$initscript" run_deferred "$delay" $early
-@@ -1210,37 +1223,37 @@
+@@ -1371,45 +1384,45 @@
  }
  
  reload_service() {
@@ -621,6 +700,16 @@
 -			logger -t advanced_setup "advanced_setup cake"
 +			log_msg "Reloading CAKE_MQ settings"
  			cake_mq_setup "$2"
+ 			;;
+ 		sfo)
+-			logger -t advanced_setup "advanced_setup sfo"
++			log_msg "Reloading SFO settings"
+ 			sqm_flow_offloading_setup
+ 			;;
+ 		aql)
+-			logger -t advanced_setup "advanced_setup aql"
++			log_msg "Reloading AQL settings"
+ 			wifi_aql_setup
  			;;
 -        *)
 -			logger -t advanced_setup "advanced_setup generic"
