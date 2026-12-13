@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "architecture": "aarch64_cortex-a53",
+  "packages": {
+    "liblucihttp-ucode": "2023.03.15~9b5b683f-r1",
+    "liblucihttp": "2023.03.15~9b5b683f-r1",
+    "luci-app-adblock-fast": "1.2.4-r4",
+    "luci-app-advanced": "1.1.0-r5",
+    "luci-app-ddns": "26.346.84382~6f5c15b",
+    "luci-app-firewall": "26.346.84382~6f5c15b",
+    "luci-app-package-manager": "26.346.84382~6f5c15b",
+    "luci-app-qosify": "26.346.84382~6f5c15b",
+    "luci-app-uhttpd": "26.346.84382~6f5c15b",
+    "luci-app-upnp": "26.346.84382~6f5c15b",
+    "luci-app-usteer": "26.346.84382~6f5c15b",
+    "luci-base": "26.346.84382~6f5c15b",
+    "luci-lib-uqr": "26.346.84382~6f5c15b",
+    "luci-light": "26.346.84382~6f5c15b",
+    "luci-mod-admin-full": "26.346.84382~6f5c15b",
+    "luci-mod-network": "26.346.84382~6f5c15b",
+    "luci-mod-status": "26.346.84382~6f5c15b",
+    "luci-mod-system": "26.346.84382~6f5c15b",
+    "luci-proto-ipv6": "26.346.84382~6f5c15b",
+    "luci-proto-ppp": "26.346.84382~6f5c15b",
+    "luci-proto-wireguard": "26.346.84382~6f5c15b",
+    "luci-ssl-openssl": "26.346.84382~6f5c15b",
+    "luci-theme-bootstrap": "26.346.84382~6f5c15b",
+    "rpcd-mod-luci": "20261205-r1",
+    "rpcd-mod-rrdns": "20170710",
+    "ucode-mod-html": "1"
+  }
+}
