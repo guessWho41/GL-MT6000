@@ -268,7 +268,7 @@ jobs:
           SRC_DATE=$(git show -s --format=%cd --date=short HEAD)
           sed -i -e '/^PKG_VERSION:=/d' -e "s|^PKG_SOURCE_VERSION:=.*|PKG_SOURCE_VERSION:=${SRC_SHA}\nPKG_SOURCE_DATE:=${SRC_DATE}\nPKG_RELEASE:=1|" openwrt/usteer-ng/Makefile
 
-      - name: Apply feed patches
+      - name: Apply feeds patches
         run: |
           export LC_ALL=C
           for dir in builder_repo/patches-feeds/*/; do
