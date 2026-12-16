@@ -434,6 +434,13 @@ jobs:
             fi
           done
 
+      - name: Evict unused ccache entries (GitHub-hosted)
+        if: runner.environment == 'github-hosted' && inputs.use_ccache
+        working-directory: .
+        run: |
+          ccache --evict-older-than 7d
+          ccache -s
+
       - name: Save ccache to cache (GitHub-hosted)
         if: runner.environment == 'github-hosted' && inputs.use_ccache
         uses: actions/cache/save@v6
