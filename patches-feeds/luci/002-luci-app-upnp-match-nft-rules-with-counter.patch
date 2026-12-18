@@ -1,0 +1,20 @@
+luci-app-upnp: match nft DNAT rules that carry a counter
+
+miniupnpd >= 2.3.11 adds a "counter packets N bytes N" expression between
+"th dport N" and "dnat" in upnp_prerouting, so the rpcd parser matched no
+rules and the active port map list stayed empty. Allow anything between
+the port and "dnat"; no capture groups are added.
+
+Ref: https://github.com/openwrt/luci/issues/9214
+
+--- a/applications/luci-app-upnp/root/usr/share/rpcd/ucode/luci.upnp	2026-12-13 21:07:03.415919529 +0100
++++ b/applications/luci-app-upnp/root/usr/share/rpcd/ucode/luci.upnp	2026-12-13 21:07:03.421409946 +0100
+@@ -67,7 +67,7 @@
+ 
+ 			if (nft) {
+ 				for (let line = nft.read('line'), num = 1; length(line); line = nft.read('line')) {
+-					let m = match(line, /^\t\tiif ".+" @nh,72,8 (0x6|0x11) th dport ([0-9]+) dnat ip to ([0-9.]+):([0-9]+)/);
++					let m = match(line, /^\t\tiif ".+" @nh,72,8 (0x6|0x11) th dport ([0-9]+) .*dnat ip to ([0-9.]+):([0-9]+)/);
+ 
+ 					if (m) {
+ 						push(rules, {
