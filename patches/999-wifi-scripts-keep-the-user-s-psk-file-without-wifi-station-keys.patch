@@ -1,0 +1,42 @@
+Subject: [PATCH] wifi-scripts: keep the user's PSK file without wifi-station keys
+
+Since commit 27608c1f ("wifi-scripts: wifi-station PSKs with a user's
+wpa_psk_file"), station_file_write() copies the user's wpa_psk_file to
+/var/run/hostapd-<ifname>.psk and gives hostapd the copy, also when there
+are no wifi-station keys to add.
+
+hostapd appends the per-device PSK of each WPS Enrollee that gets one to its
+wpa_psk_file ("wps=1 <MAC> <PSK>", hostapd_wps_new_psk_cb()). With the copy:
+
+- netifd writes it as root with mode 0644, so hostapd, which runs as the
+  network user in the wpad jail, cannot append to it
+- the next reconfiguration rewrites it from the user's file, and a reboot
+  loses it
+
+so a WPS Enrollee loses its PSK, and the user's file never gets it.
+
+Without wifi-station keys there is nothing to merge: give hostapd the user's
+file as before that commit. The hostapd service hashes it and reloads the
+PSKs (RELOAD_WPA_PSK) when its content changes. The file has to be readable
+and writable by the user hostapd runs as. With wifi-station keys, the copy
+stays as it is, as hostapd reads a single wpa_psk_file. The same applies to
+sae_password_file.
+
+---
+diff --git a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc
+index f891d908..f43fb581 100644
+--- a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc
++++ b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc
+@@ -605,6 +605,12 @@ function iface_vlan(interface, config, vlans) {
+ /* hostapd uses only the last wpa_psk_file line, and the hostapd service
+  * hashes one file per option, so the user's file is copied */
+ function station_file_write(config, option, path, lines) {
++	/* Without wifi-station lines to add, hostapd keeps the user's file: it
++	 * appends the per-device PSKs of WPS Enrollees to its wpa_psk_file, which
++	 * a copy would lose at the next reconfiguration */
++	if (config[option] && !length(lines))
++		return;
++
+ 	const user_entries = config[option] ? fs.readfile(config[option]) : null;
+ 
+ 	if (config[option] && user_entries == null)
