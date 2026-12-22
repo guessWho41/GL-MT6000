@@ -240,20 +240,6 @@ jobs:
           repository: muink/luci-app-dnsproxy
           path: package/luci-app-dnsproxy
 
-      - name: Checkout mwan3 nftables repository
-        uses: actions/checkout@v7
-        with:
-          repository: dl12345/mwan3
-          ref: openwrt-25.12-beta
-          path: feeds/packages/net/mwan3
-
-      - name: Checkout luci-app-mwan3 nftables repository
-        uses: actions/checkout@v7
-        with:
-          repository: dl12345/luci-app-mwan3
-          ref: openwrt-25.12-beta
-          path: feeds/luci/applications/luci-app-mwan3
-
       - name: Checkout usteer-ng
         uses: actions/checkout@v7
         with:
