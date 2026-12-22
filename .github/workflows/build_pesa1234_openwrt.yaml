@@ -38,11 +38,11 @@ on:
       config_file:
         description: "Config file to build with"
         required: false
-        default: mt6000.config
+        default: gl-mt6000.config
         type: choice
         options:
-          - mt6000.config
-          - mt6000_testing.config
+          - gl-mt6000.config
+          - gl-mt6000_testing.config
       testing_kernel:
         description: "Build with testing kernel"
         required: false
