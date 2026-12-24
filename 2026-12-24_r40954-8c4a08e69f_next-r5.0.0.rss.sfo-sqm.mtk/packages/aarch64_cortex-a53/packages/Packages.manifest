@@ -1,0 +1,346 @@
+Package: adblock-fast
+Version: 1.2.4-r4
+Depends: curl, libc, resolveip, ucode, ucode-mod-fs, ucode-mod-ubus, ucode-mod-uci, ucode-mod-uloop
+Provides: adblock-fast-any
+Source: feeds/packages/net/adblock-fast
+License: AGPL-3.0-or-later
+Section: net
+URL: https://github.com/mossdef-org/adblock-fast/
+CPE-ID: cpe:/a:mossdef:adblock-fast
+Maintainer: Stan Grishin <stangri@melmac.ca>
+Architecture: all
+Installed-Size: 129654
+Description: Fast AdBlocking script to block ad or abuse/malware domains with Dnsmasq, SmartDNS or Unbound. Script supports local/remote list of domains and hosts-files for both block-listing and allow-listing. Please see https://docs.mossdef.org/adblock-fast/ for more information.
+
+Package: btop
+Version: 1.4.8-r2
+Depends: libc, libstdcpp6
+Provides: btop-any
+Source: feeds/packages/admin/btop
+License: Apache-2.0
+Section: admin
+URL: https://github.com/aristocratos/btop
+Maintainer: Tianling Shen <cnsztl@immortalwrt.org>
+Architecture: aarch64_cortex-a53
+Installed-Size: 1574346
+Description: Resource monitor that shows usage and stats for processor, memory, disks, network and processes. C++ version and continuation of bashtop and bpytop.
+
+Package: cgi-io
+Version: 2026.07.21~31cb3c89-r1
+Depends: libc, libubox20261127, libubus20261123
+Provides: cgi-io-any
+Source: feeds/packages/net/cgi-io
+License: GPL-2.0-or-later
+Section: net
+Maintainer: John Crispin <blogic@openwrt.org>
+Architecture: aarch64_cortex-a53
+Installed-Size: 21116
+Description: This package contains an cgi utility that is useful for up/downloading files
+
+Package: coreutils
+Version: 9.12-r1
+Depends: libc
+Provides: coreutils-any
+Source: feeds/packages/utils/coreutils
+License: GPL-3.0-or-later
+Section: utils
+URL: https://www.gnu.org/software/coreutils/
+CPE-ID: cpe:/a:gnu:coreutils
+Architecture: aarch64_cortex-a53
+Installed-Size: 1
+Description: Full versions of standard GNU utilities. If an equivalent Busybox applet is available, you should consider compiling that instead as Busybox applets are usually smaller, at the expense of reduced functionality.
+
+Package: coreutils-sort
+Version: 9.12-r1
+Depends: coreutils, libc, libpthread
+Provides: coreutils-sort-any
+Source: feeds/packages/utils/coreutils
+License: GPL-3.0-or-later
+Section: utils
+URL: https://www.gnu.org/software/coreutils/
+CPE-ID: cpe:/a:gnu:coreutils
+Architecture: aarch64_cortex-a53
+Installed-Size: 136452
+Description: Full version of standard GNU sort utility.
+
+Package: curl
+Version: 8.24.0-r1
+Depends: libc, libcurl4
+Provides: curl-any
+Source: feeds/packages/net/curl
+License: MIT
+Section: net
+URL: https://curl.se/
+CPE-ID: cpe:/a:haxx:libcurl
+Architecture: aarch64_cortex-a53
+Installed-Size: 181598
+Description: A client-side URL transfer utility
+
+Package: ddns-scripts
+Version: 2.8.7-r6
+Depends: ddns-scripts-services, ip, libc, resolveip
+Provides: ddns-scripts-any
+Source: feeds/packages/net/ddns-scripts
+License: GPL-2.0
+Section: net
+Architecture: all
+Installed-Size: 73168
+Description: Dynamic DNS Client scripts (with IPv6 support) A highly configurable set of scripts for doing dynamic dns updates. - IPv6 support - DNS server support - Glue Record support (require BIND host or KNOT host) - DNS requests via TCP - Proxy server support - log file support - support to run once Version: 2.8.7-6 Info : https://openwrt.org/docs/guide-user/services/ddns/client
+
+Package: ddns-scripts-services
+Version: 2.8.7-r6
+Depends: libc
+Provides: ddns-scripts-services-any, ddns-scripts_service=2.8.7-r6
+Source: feeds/packages/net/ddns-scripts
+License: GPL-2.0
+Section: net
+Architecture: all
+Installed-Size: 19466
+Description: Dynamic DNS Client definitions for supported services
+
+Package: dnsproxy
+Version: 0.86.0-r1
+Depends: ca-bundle, libc
+Provides: dnsproxy-any
+Source: feeds/packages/net/dnsproxy
+License: Apache-2.0
+Section: net
+URL: https://github.com/AdguardTeam/dnsproxy
+Maintainer: Tianling Shen <cnsztl@immortalwrt.org>
+Architecture: aarch64_cortex-a53
+Installed-Size: 11417203
+Description: A simple DNS proxy server that supports all existing DNS protocols including DNS-over-TLS, DNS-over-HTTPS, DNSCrypt, and DNS-over-QUIC.Moreover, it can work as a DNS-over-HTTPS, DNS-over-TLS or DNS-over-QUIC server.
+
+Package: gawk
+Version: 5.4.2-r1
+Depends: libc, libncursesw6, libreadline8
+Provides: gawk-any
+Source: feeds/packages/utils/gawk
+License: GPL-3.0-or-later
+Section: utils
+URL: https://www.gnu.org/software/gawk/
+CPE-ID: cpe:/a:fossies:gawk
+Maintainer: Daniel Golle <daniel@makrotopia.org>
+Architecture: aarch64_cortex-a53
+Installed-Size: 1329437
+Description: GNU awk
+
+Package: grep
+Version: 3.12-r2
+Depends: libc, libpcre2
+Provides: grep-any
+Source: feeds/packages/utils/grep
+License: GPL-3.0-or-later
+Section: utils
+URL: https://www.gnu.org/software/grep/
+CPE-ID: cpe:/a:gnu:grep
+Maintainer: Julen Landa Alustiza <julen@zokormazo.info>
+Architecture: aarch64_cortex-a53
+Installed-Size: 235460
+Description: The grep command searches one or more input files for lines containing a match to a specified pattern. By default, grep prints the matching lines.
+
+Package: htop
+Version: 3.5.3-r1
+Depends: libc, libncurses6
+Provides: htop-any
+Source: feeds/packages/admin/htop
+License: GPL-2.0-or-later
+Section: admin
+URL: https://hisham.hm/htop/
+CPE-ID: cpe:/a:htop:htop
+Maintainer: Etienne CHAMPETIER <champetier.etienne@gmail.com>
+Architecture: aarch64_cortex-a53
+Installed-Size: 429166
+Description: Htop is an ncursed-based process viewer similar to top, but it allows to scroll the list vertically and horizontally to see all processes and their full command lines.
+
+Package: libcap-ng
+Version: 0.8.4-r2
+Depends: libc
+Provides: libcap-ng-any
+Source: feeds/packages/libs/libcap-ng
+License: GPL-2.0-or-later LGPL-2.1-or-later
+Section: libs
+URL: https://people.redhat.com/sgrubb/libcap-ng/index.html
+CPE-ID: cpe:/a:libcap-ng_project:libcap-ng
+Maintainer: Lucian CRISTIAN <lucian.cristian@gmail.com>
+Architecture: aarch64_cortex-a53
+Installed-Size: 22274
+Description: POSIX capabilities library library
+
+Package: libcurl4
+Version: 8.24.0-r1
+Depends: ca-bundle, libc, libnghttp2-14, libnghttp3, libngtcp2, libopenssl3, libpthread, zlib
+Provides: libcurl, libcurl-any
+Source: feeds/packages/net/curl
+License: MIT
+Section: libs
+URL: https://curl.se/
+ABIVersion: 4
+CPE-ID: cpe:/a:haxx:libcurl
+Architecture: aarch64_cortex-a53
+Installed-Size: 787104
+Description: A client-side URL transfer library
+
+Package: libnghttp2-14
+Version: 1.70.0-r1
+Depends: libc
+Provides: libnghttp2, libnghttp2-any
+Source: feeds/packages/libs/nghttp2
+License: MIT
+Section: libs
+ABIVersion: -14
+CPE-ID: cpe:/a:nghttp2:nghttp2
+Maintainer: Hans Dedecker <dedeckeh@gmail.com>
+Architecture: aarch64_cortex-a53
+Installed-Size: 172401
+Description: HTTP/2 C Library
+
+Package: libnghttp3
+Version: 1.18.0-r1
+Depends: libc
+Provides: libnghttp3-any
+Source: feeds/packages/libs/nghttp3
+License: MIT
+Section: libs
+URL: https://nghttp2.org/nghttp3
+Maintainer: Alexandru Ardelean <ardeleanalex@gmail.com>
+Architecture: aarch64_cortex-a53
+Installed-Size: 151109
+Description: HTTP/3 library written in C.
+
+Package: libngtcp2
+Version: 1.25.0-r1
+Depends: libc, libopenssl3
+Provides: libngtcp2-any
+Source: feeds/packages/libs/ngtcp2
+License: MIT
+Section: libs
+URL: https://nghttp2.org/ngtcp2
+Maintainer: Alexandru Ardelean <ardeleanalex@gmail.com>
+Architecture: aarch64_cortex-a53
+Installed-Size: 396835
+Description: ngtcp2 project is an effort to implement IETF QUIC protocol
+
+Package: libsensors5
+Version: 3.6.2-r6
+Depends: libc, sysfsutils
+Provides: libsensors, libsensors-any
+Source: feeds/packages/utils/lm-sensors
+License: GPL-2.0-or-later LGPL-2.1-or-later
+Section: libs
+URL: https://hwmon.wiki.kernel.org/lm_sensors
+ABIVersion: 5
+CPE-ID: cpe:/a:lm_sensors:lm_sensors
+Architecture: aarch64_cortex-a53
+Installed-Size: 56573
+Description: lm-sensors libraries
+
+Package: miniupnpd-nftables
+Version: 2.3.11-r1
+Depends: libc, libcap-ng, libmnl0, libnftnl11, libuuid1
+Provides: miniupnpd=2.3.11-r1, miniupnpd-nftables-any
+Source: feeds/packages/net/miniupnpd
+License: BSD-3-Clause
+Section: net
+URL: https://miniupnp.tuxfamily.org/
+CPE-ID: cpe:/a:miniupnp_project:miniupnpd
+Maintainer: Alexandru Ardelean <ardeleanalex@gmail.com>
+Architecture: aarch64_cortex-a53
+Installed-Size: 200899
+Description: Lightweight UPnP IGD & PCP/NAT-PMP daemon (nftables)
+
+Package: openssh-keygen
+Version: 10.6_p2-r3
+Depends: libc, libopenssl3, zlib
+Provides: openssh-keygen-any
+Source: feeds/packages/net/openssh
+License: BSD-2-Clause BSD-3-Clause ISC
+Section: net
+URL: https://www.openssh.com/
+CPE-ID: cpe:/a:openbsd:openssh
+Maintainer: John Audia <therealgraysky@proton.me>
+Architecture: aarch64_cortex-a53
+Installed-Size: 454982
+Description: OpenSSH keygen.
+
+Package: openssh-moduli
+Version: 10.6_p2-r3
+Depends: libc, openssh-keygen
+Provides: openssh-moduli-any
+Source: feeds/packages/net/openssh
+License: BSD-2-Clause BSD-3-Clause ISC
+Section: net
+URL: https://www.openssh.com/
+CPE-ID: cpe:/a:openbsd:openssh
+Maintainer: John Audia <therealgraysky@proton.me>
+Architecture: aarch64_cortex-a53
+Installed-Size: 673956
+Description: OpenSSH server moduli file.
+
+Package: openssh-server
+Version: 10.6_p2-r3
+Depends: libc, libopenssl3, openssh-keygen, zlib
+Provides: openssh-server-any
+Source: feeds/packages/net/openssh
+License: BSD-2-Clause BSD-3-Clause ISC
+Section: net
+URL: https://www.openssh.com/
+CPE-ID: cpe:/a:openbsd:openssh
+Maintainer: John Audia <therealgraysky@proton.me>
+Architecture: aarch64_cortex-a53
+Installed-Size: 1696392
+Description: OpenSSH server.
+
+Package: openssh-sftp-server
+Version: 10.6_p2-r3
+Depends: libc
+Provides: openssh-sftp-server-any
+Source: feeds/packages/net/openssh
+License: BSD-2-Clause BSD-3-Clause ISC
+Section: net
+URL: https://www.openssh.com/
+CPE-ID: cpe:/a:openbsd:openssh
+Maintainer: John Audia <therealgraysky@proton.me>
+Architecture: aarch64_cortex-a53
+Installed-Size: 73698
+Description: OpenSSH SFTP server.
+
+Package: sed
+Version: 4.10-r1
+Depends: libc
+Provides: sed-any
+Source: feeds/packages/utils/sed
+License: GPL-3.0-or-later
+Section: utils
+URL: https://www.gnu.org/software/sed/
+CPE-ID: cpe:/a:gnu:sed
+Maintainer: Russell Senior <russell@personaltelco.net>
+Architecture: aarch64_cortex-a53
+Installed-Size: 171398
+Description: sed (stream editor) is a non-interactive command-line text editor. sed is commonly used to filter text, i.e., it takes text input, performs some operation (or set of operations) on it, and outputs the modified text. sed is typically used for extracting part of a file using pattern matching or substituting multiple occurrences of a string within a file.
+
+Package: sqm-scripts
+Version: 1.8.0-r3
+Depends: ip, kmod-ifb, kmod-sched-cake, libc, nftables, tc
+Provides: sqm-scripts-any
+Source: feeds/packages/net/sqm-scripts
+License: GPL-2.0-only
+Section: net
+Maintainer: Toke Høiland-Jørgensen <toke@toke.dk>
+Architecture: all
+Installed-Size: 68621
+Description: A set of scripts that does simple SQM configuration.
+
+Package: usteer-ng
+Version: 2026.12.10~b9012967-r1
+Depends: libblobmsg-json20261127, libc, libnl-tiny1, libubox20261127, libubus20261123
+Provides: usteer=2026.12.10~b9012967-r1, usteer-ng-any
+Source: usteer-ng/openwrt/usteer-ng
+License: GPL-2.0-only
+Section: net
+URL: https://github.com/NilsRo/usteer-ng/
+Maintainer: Nils Hendrik Rottgardt <n.rottgardt@gmail.com>
+Architecture: aarch64_cortex-a53
+Installed-Size: 89651
+Description: Usteer - Next Generation OpenWrt AP roaming assist daemon
+
