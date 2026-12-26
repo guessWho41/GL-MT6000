@@ -11,9 +11,9 @@ Repository for building [Pesa1234's](https://forum.openwrt.org/u/pesa1234) [GL.i
 - Bridger
 - Dynamic DNS Client
 - dnsproxy with [luci-app-dnsproxy](https://github.com/muink/luci-app-dnsproxy) by [muink](https://github.com/muink)
+- MiniUPnPd
 - qosify
 - TCP BBR
-- MiniUPnPd
 - usteer <!--[next generation](https://github.com/NilsRo/usteer-ng) by [NilsRo](https://forum.openwrt.org/u/nilsro/)-->
 - Wireguard
 - ZRAM
