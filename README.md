@@ -14,7 +14,7 @@ Repository for building [Pesa1234's](https://forum.openwrt.org/u/pesa1234) [GL.i
 - qosify
 - TCP BBR
 - MiniUPnPd
-- usteer [next generation](https://github.com/NilsRo/usteer-ng) by [NilsRo](https://forum.openwrt.org/u/nilsro/)
+- usteer <!--[next generation](https://github.com/NilsRo/usteer-ng) by [NilsRo](https://forum.openwrt.org/u/nilsro/)-->
 - Wireguard
 - ZRAM
 - Removed: odhcpd
