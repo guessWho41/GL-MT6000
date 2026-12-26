@@ -8,7 +8,7 @@ Repository for building [Pesa1234's](https://forum.openwrt.org/u/pesa1234) [GL.i
 - Mbed TLS relaced with OpenSSL
 - Wi-Fi UCODE scripts
 - AdBlock-Fast
-- Bridger
+- bridger
 - Dynamic DNS Client
 - dnsproxy with [luci-app-dnsproxy](https://github.com/muink/luci-app-dnsproxy) by [muink](https://github.com/muink)
 - MiniUPnPd
