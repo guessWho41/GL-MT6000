@@ -1,0 +1,32 @@
+Subject: [PATCH] dnsproxy: use a 1252-byte DNSCrypt UDP read buffer
+
+Add a package patch, so that padded DNSCrypt responses over 512 bytes are
+no longer cut and rejected with "ciphertext authentication failed".
+---
+diff --git a/net/dnsproxy/patches/100-dnscrypt-udp-buffer.patch b/net/dnsproxy/patches/100-dnscrypt-udp-buffer.patch
+new file mode 100644
+index 0000000..2a68d67
+--- /dev/null
++++ b/net/dnsproxy/patches/100-dnscrypt-udp-buffer.patch
+@@ -0,0 +1,21 @@
++Subject: upstream: dnscrypt: use a 1252-byte UDP read buffer
++
++The dnscrypt client defaults to a 512-byte buffer, but a server may add up
++to 256 bytes of padding, so a valid response can be larger.  The read then
++cuts the datagram, and decryption fails with "ciphertext authentication
++failed".
++
++diff --git a/upstream/dnscrypt.go b/upstream/dnscrypt.go
++index 3ee1680..c69607a 100644
++--- a/upstream/dnscrypt.go
+++++ b/upstream/dnscrypt.go
++@@ -150,6 +150,9 @@ func (p *dnsCrypt) resetClient(
++ 	client = dnscrypt.NewClient(&dnscrypt.ClientConfig{
++ 		Logger: p.logger,
++ 		Proto:  dnscrypt.ProtoUDP,
+++		// Padded responses may exceed the default of 512 bytes, and a cut
+++		// datagram fails authentication.
+++		UDPSize: 1252,
++ 	})
++ 	ri, err = client.DialContext(ctx, addr)
++ 	if err != nil {
