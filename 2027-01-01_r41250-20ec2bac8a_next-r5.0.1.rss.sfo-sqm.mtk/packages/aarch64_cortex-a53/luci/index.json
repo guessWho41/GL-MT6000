@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "architecture": "aarch64_cortex-a53",
+  "packages": {
+    "liblucihttp-ucode": "2023.03.15~9b5b683f-r1",
+    "liblucihttp": "2023.03.15~9b5b683f-r1",
+    "luci-app-adblock-fast": "1.2.4-r6",
+    "luci-app-advanced": "1.1.0-r9",
+    "luci-app-ddns": "27.001.48562~be1704e",
+    "luci-app-firewall": "27.001.48562~be1704e",
+    "luci-app-package-manager": "27.001.48562~be1704e",
+    "luci-app-qosify": "27.001.48562~be1704e",
+    "luci-app-uhttpd": "27.001.48562~be1704e",
+    "luci-app-usteer": "27.001.48562~be1704e",
+    "luci-base": "27.001.48562~be1704e",
+    "luci-lib-uqr": "27.001.48562~be1704e",
+    "luci-light": "27.001.48562~be1704e",
+    "luci-mod-admin-full": "27.001.48562~be1704e",
+    "luci-mod-network": "27.001.48562~be1704e",
+    "luci-mod-status": "27.001.48562~be1704e",
+    "luci-mod-system": "27.001.48562~be1704e",
+    "luci-proto-ipv6": "27.001.48562~be1704e",
+    "luci-proto-ppp": "27.001.48562~be1704e",
+    "luci-proto-wireguard": "27.001.48562~be1704e",
+    "luci-ssl-openssl": "27.001.48562~be1704e",
+    "luci-theme-bootstrap": "27.001.48562~be1704e",
+    "rpcd-mod-luci": "20261212-r1",
+    "rpcd-mod-rrdns": "20170710",
+    "ucode-mod-html": "1"
+  }
+}
